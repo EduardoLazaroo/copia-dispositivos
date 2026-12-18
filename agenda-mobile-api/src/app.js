@@ -41,8 +41,11 @@ app.delete('/produtos/:id', (req, res) => {
 const jwt = require('jsonwebtoken');
 
 // Esta chave assina o token: somente o servidor deve conhecê-la.
-// Em um projeto real, guarde-a em uma variável de ambiente, nunca no código versionado.
-const CHAVE_SECRETA = 'minha_chave_secreta_faculdade_2026';
+// Ela é lida da variável de ambiente JWT_SECRET (arquivo .env, veja .env.example).
+const CHAVE_SECRETA = process.env.JWT_SECRET;
+if (!CHAVE_SECRETA) {
+  throw new Error('Defina JWT_SECRET no arquivo .env (veja .env.example).');
+}
 
 // POST recebe dados no corpo da requisição; neste caso, e-mail e senha do formulário.
 app.post('/login', (req, res) => {

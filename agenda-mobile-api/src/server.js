@@ -1,8 +1,11 @@
+// Carrega as variáveis definidas no arquivo .env (JWT_SECRET, PORT)
+require('dotenv').config();
+
 // Importa a aplicação configurada em app.js
 const app = require('./app');
 
 // Define a porta do servidor
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Inicializa o servidor HTTP
 app.listen(PORT, () => {
