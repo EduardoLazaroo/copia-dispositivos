@@ -42,6 +42,5 @@ export class DetalhesPage implements OnInit {
   ngOnInit() {
     // Captura o parâmetro 'id' definido na rota /detalhes/:id
     this.itemId = this.route.snapshot.paramMap.get('id');
-    console.log('ID recebido pela rota:', this.itemId);
   }
 }

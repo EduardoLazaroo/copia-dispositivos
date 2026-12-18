@@ -69,7 +69,6 @@ export class PerfilPage implements OnInit, OnDestroy {
   salvarPerfil() {
     if (this.novoNome.trim()) {
       this.usuarioService.atualizarNome(this.novoNome);
-      console.log('Perfil atualizado com sucesso no serviço reativo!');
     }
   }
 
@@ -78,7 +77,7 @@ export class PerfilPage implements OnInit, OnDestroy {
     this.inscricao.unsubscribe();
   }
 
-  // Adicionar o método de logout:
+  // Encerra a sessão (remove token e usuário salvos) e volta para o login.
   async realizarLogout() {
     await this.authService.logout();
     this.router.navigate(['/login']);

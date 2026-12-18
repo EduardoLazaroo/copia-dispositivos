@@ -83,7 +83,6 @@ export class CadastroPage implements OnInit {
     setTimeout(() => {
       this.carregando = false;
       this.mensagemSucesso = 'Cadastro realizado com sucesso!';
-      console.log('Dados do formulário salvos:', this.usuario);
     }, 1500);
   }
 }

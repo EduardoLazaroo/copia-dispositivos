@@ -8,7 +8,8 @@ if (-not (Test-Path $nodePath)) {
 
 $env:Path = "$nodePath;$env:Path"
 
-Set-Location "c:\Users\eduar\projetos\planejamento_docencia\projeto_mobile"
+# Executa a partir da pasta projeto_mobile, independente de onde o repositório foi clonado
+Set-Location (Join-Path $PSScriptRoot "..")
 
 Write-Host 'Instalando dependencias...'
 & "C:\Program Files\nodejs\npm.cmd" install
