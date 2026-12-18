@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Dispositivo } from './dispositivo';
+import { DispositivoService } from './dispositivo';
 
 describe('Dispositivo', () => {
-  let service: Dispositivo;
+  let service: DispositivoService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Dispositivo);
+    service = TestBed.inject(DispositivoService);
   });
 
   it('should be created', () => {
