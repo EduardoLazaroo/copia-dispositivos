@@ -1,21 +1,22 @@
-# Mobile API
+# agenda-mobile-api
 
-API Backend em Node.js e Express para suporte às aulas práticas da disciplina de Desenvolvimento de Aplicativos Móveis.
+API Node.js + Express usada como backend nas aulas práticas de Desenvolvimento de Aplicativos Móveis.
 
-## Execução
+```bash
+npm install
+cp .env.example .env   # defina JWT_SECRET
+npm start              # http://localhost:3000
+```
 
-1. Instalar as dependências (se necessário):
-   ```bash
-   npm install
-   ```
+| Método | Rota | Descrição |
+|---|---|---|
+| GET | `/health` | Verificação de status (`{ "status": "ok" }`) |
+| GET | `/produtos` | Lista os produtos (array em memória) |
+| POST | `/produtos` | Cria um produto (`nome`, `preco`, `categoria`) |
+| DELETE | `/produtos/:id` | Remove um produto |
+| POST | `/login` | Autentica e devolve um token JWT válido por 2 horas |
+| GET | `/perfil-protegido` | Rota de exemplo que exige `Authorization: Bearer <token>` |
 
-2. Iniciar a API:
-   ```bash
-   npm start
-   ```
+O login usa uma credencial fixa de demonstração (`aluno@faculdade.edu.br` / `123456`), apenas para fins didáticos. Os dados ficam em memória e são reiniciados a cada execução.
 
-O servidor será inicializado em `http://localhost:3000`.
-
-## Endpoints Disponíveis (Aula 08)
-
-- `GET /health` — Verificação de status e saúde da API (retorna `{ "status": "ok" }`).
+Mais detalhes no [README da raiz](../README.md).
